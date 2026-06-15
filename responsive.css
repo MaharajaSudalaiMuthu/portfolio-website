@@ -1,0 +1,21 @@
+/* Mobile First Design - Overrides for larger screens */
+
+@media (max-width: 768px) {
+    :root {
+        --section-gap: 60px;
+        --gutter: 20px;
+    }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bento-grid > div {
+        grid-column: span 1 / span 1 !important;
+    }
+    
+    .font-display-xl {
+        font-size: 3rem;
+        line-height: 1.1;
+    }
+}

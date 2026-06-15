@@ -1,0 +1,112 @@
+:root {
+    /* Colors */
+    --primary: #b4c5ff;
+    --primary-container: #2563eb;
+    --on-primary-container: #eeefff;
+    --secondary: #bec6e0;
+    --surface: #101415;
+    --surface-bright: #363a3b;
+    --surface-container: #1d2022;
+    --surface-container-low: #191c1e;
+    --surface-container-lowest: #0b0f10;
+    --on-surface: #e0e3e5;
+    --on-surface-variant: #c3c6d7;
+    --background: #101415;
+    --outline: #8d90a0;
+    
+    /* Spacing & Sizes */
+    --gutter: 24px;
+    --container-max: 1200px;
+    --section-gap: 120px;
+    --element-gap: 16px;
+
+    /* Transition */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Mode Variables override */
+html:not(.dark) {
+    --primary: #0053db;
+    --primary-container: #dbe1ff;
+    --on-primary-container: #00174b;
+    --surface: #f8f9fa;
+    --surface-bright: #ffffff;
+    --surface-container: #f0f2f5;
+    --surface-container-low: #f4f5f7;
+    --surface-container-lowest: #ffffff;
+    --on-surface: #191c1e;
+    --on-surface-variant: #434655;
+    --background: #f8f9fa;
+    --outline: #73777f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--on-surface);
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Layout Utilities */
+.max-w-container-max {
+    max-width: var(--container-max);
+}
+
+.px-gutter {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
+
+.py-section-gap {
+    padding-top: var(--section-gap);
+    padding-bottom: var(--section-gap);
+}
+
+/* Glassmorphism */
+.glass-card {
+    background: rgba(29, 32, 34, 0.4);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition-base);
+}
+
+html:not(.dark) .glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Hero Styles */
+.hero-gradient {
+    background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+}
+
+/* Bento Grid */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+}
+
+/* Components */
+.btn-primary {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    transition: var(--transition-base);
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.3);
+}
